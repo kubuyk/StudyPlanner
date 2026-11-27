@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}StudyPlanner{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="{{ url_for('index') }}">StudyPlanner</a>
+  {% if current_user.is_authenticated %}
+  <nav>
+    <a href="{{ url_for('dashboard') }}">Мої завдання</a>
+    <a href="{{ url_for('notes') }}">Нотатки</a>
+    <form class="inline-form" method="post" action="{{ url_for('logout') }}">
+      <button class="link-button" type="submit">Вийти</button>
+    </form>
+  </nav>
+  {% endif %}
+</header>
+
+<main class="container">
+  {% if current_user.is_authenticated %}
+  <div class="service-status">
+    <span class="{{ 'ok' if redis_available else 'off' }}">Redis: {{ 'підключено' if redis_available else 'не підключено' }}</span>
+    <span class="{{ 'ok' if mongo_available else 'off' }}">MongoDB: {{ 'підключено' if mongo_available else 'не підключено' }}</span>
+  </div>
+  {% endif %}
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, message in messages %}
+        <div class="alert {{ category }}">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  {% block content %}{% endblock %}
+</main>
+<footer>StudyPlanner · Навчальні завдання в одному місці</footer>
+</body>
+</html>

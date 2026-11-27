@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Мої завдання · StudyPlanner{% endblock %}
+{% block content %}
+<div class="page-heading">
+  <div>
+    <p class="eyebrow">Особистий кабінет</p>
+    <h1>Привіт, {{ current_user.name }}!</h1>
+    <p class="muted">Плануй навчання та контролюй дедлайни.</p>
+  </div>
+  <a class="primary button-link" href="{{ url_for('new_task') }}">+ Нове завдання</a>
+</div>
+
+<div class="stats">
+  <div class="stat"><span>Усього</span><strong>{{ stats.total }}</strong></div>
+  <div class="stat"><span>Нові</span><strong>{{ stats.new }}</strong></div>
+  <div class="stat"><span>У процесі</span><strong>{{ stats.in_progress }}</strong></div>
+  <div class="stat"><span>Виконано</span><strong>{{ stats.done }}</strong></div>
+</div>
+
+<div class="list-heading">
+  <h2>Навчальні завдання</h2>
+  <form method="get" class="filter-form">
+    <select name="status" onchange="this.form.submit()">
+      <option value="all" {{ 'selected' if status_filter == 'all' else '' }}>Усі статуси</option>
+      <option value="new" {{ 'selected' if status_filter == 'new' else '' }}>Нові</option>
+      <option value="in_progress" {{ 'selected' if status_filter == 'in_progress' else '' }}>У процесі</option>
+      <option value="done" {{ 'selected' if status_filter == 'done' else '' }}>Виконані</option>
+    </select>
+  </form>
+</div>
+
+{% if tasks %}
+  <div class="task-list">
+  {% for task in tasks %}
+    <article class="task-card">
+      <div class="task-main">
+        <div class="task-title-row">
+          <h3>{{ task.title }}</h3>
+          {% if task.status == 'done' %}
+            <span class="pill done">Виконано</span>
+          {% elif task.status == 'in_progress' %}
+            <span class="pill progress">У процесі</span>
+          {% else %}
+            <span class="pill new">Нове</span>
+          {% endif %}
+        </div>
+        {% if task.description %}<p>{{ task.description }}</p>{% endif %}
+        <small class="muted">Дедлайн: {{ task.due_date.strftime('%d.%m.%Y') if task.due_date else 'не встановлено' }}</small>
+      </div>
+      <div class="task-actions">
+        <a class="secondary button-link" href="{{ url_for('edit_task', task_id=task.id) }}">Редагувати</a>
+        <form method="post" action="{{ url_for('delete_task', task_id=task.id) }}" onsubmit="return confirm('Видалити це завдання?')">
+          <button class="danger-button" type="submit">Видалити</button>
+        </form>
+      </div>
+    </article>
+  {% endfor %}
+  </div>
+{% else %}
+  <div class="empty-state">
+    <h3>Поки немає завдань</h3>
+    <p class="muted">Створи перше навчальне завдання, щоб почати планування.</p>
+    <a class="primary button-link" href="{{ url_for('new_task') }}">Створити завдання</a>
+  </div>
+{% endif %}
+{% endblock %}

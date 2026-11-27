@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Нотатки · StudyPlanner{% endblock %}
+{% block content %}
+<div class="page-heading">
+  <div>
+    <p class="eyebrow">MongoDB</p>
+    <h1>Особисті нотатки</h1>
+    <p class="muted">Нотатки зберігаються в MongoDB окремо від SQL-завдань.</p>
+  </div>
+</div>
+
+<section class="form-card note-composer">
+  <form method="post">
+    <label>Нова нотатка
+      <textarea name="content" rows="4" placeholder="Запиши важливу думку або нагадування..." required></textarea>
+    </label>
+    <button class="primary" type="submit">Зберегти нотатку</button>
+  </form>
+</section>
+
+<div class="notes-grid">
+{% for note in notes_list %}
+  <article class="note-card">
+    <p>{{ note.content }}</p>
+    <small class="muted">{{ note.created_at.strftime('%d.%m.%Y %H:%M') if note.created_at else '' }}</small>
+    <form method="post" action="{{ url_for('delete_note', note_id=note._id|string) }}" onsubmit="return confirm('Видалити нотатку?')">
+      <button class="danger-button" type="submit">Видалити</button>
+    </form>
+  </article>
+{% else %}
+  <p class="muted">Нотаток поки немає.</p>
+{% endfor %}
+</div>
+{% endblock %}

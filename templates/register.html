@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Реєстрація · StudyPlanner{% endblock %}
+{% block content %}
+<section class="auth-card">
+  <h1>Створити акаунт</h1>
+  <p class="muted">Реєстрація нового користувача.</p>
+  <form method="post">
+    <label>Ім'я
+      <input type="text" name="name" maxlength="80" required autocomplete="name">
+    </label>
+    <label>Електронна пошта
+      <input type="email" name="email" required autocomplete="email">
+    </label>
+    <label>Пароль (мінімум 6 символів)
+      <input type="password" name="password" minlength="6" required autocomplete="new-password">
+    </label>
+    <button class="primary full" type="submit">Зареєструватися</button>
+  </form>
+  <p class="muted center">Вже маєте акаунт? <a href="{{ url_for('login') }}">Увійти</a></p>
+</section>
+{% endblock %}

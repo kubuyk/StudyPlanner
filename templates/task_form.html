@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Редагувати' if task else 'Нове завдання' }} · StudyPlanner{% endblock %}
+{% block content %}
+<section class="form-card">
+  <p class="eyebrow">Планування навчання</p>
+  <h1>{{ 'Редагувати завдання' if task else 'Нове завдання' }}</h1>
+  <form method="post">
+    <label>Назва завдання
+      <input type="text" name="title" maxlength="160" required value="{{ task.title if task else '' }}">
+    </label>
+    <label>Опис
+      <textarea name="description" rows="5" placeholder="Що потрібно зробити?">{{ task.description if task else '' }}</textarea>
+    </label>
+    <label>Дедлайн
+      <input type="date" name="due_date" value="{{ task.due_date.isoformat() if task and task.due_date else '' }}">
+    </label>
+    <label>Статус
+      {% set current_status = task.status if task else 'new' %}
+      <select name="status">
+        <option value="new" {{ 'selected' if current_status == 'new' else '' }}>Нове</option>
+        <option value="in_progress" {{ 'selected' if current_status == 'in_progress' else '' }}>У процесі</option>
+        <option value="done" {{ 'selected' if current_status == 'done' else '' }}>Виконано</option>
+      </select>
+    </label>
+    <div class="form-actions">
+      <button class="primary" type="submit">Зберегти</button>
+      <a class="secondary button-link" href="{{ url_for('dashboard') }}">Скасувати</a>
+    </div>
+  </form>
+</section>
+{% endblock %}
